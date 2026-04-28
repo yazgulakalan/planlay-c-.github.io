@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html class="light" lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Serene Flow - Günlük Planlayıcı</title>
+    <!-- Yerel Tailwind CSS -->
+    <script src="assets/js/tailwindcss.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#586160",
+                        "on-surface": "#2c3434",
+                        "on-primary-fixed": "#00283d",
+                        "on-tertiary-fixed-variant": "#62696f",
+                        "inverse-surface": "#0b0f0f",
+                        "surface-container-low": "#f0f5f4",
+                        "on-tertiary-fixed": "#454c52",
+                        "on-secondary-fixed-variant": "#2f645c",
+                        "secondary-container": "#b6eee2",
+                        "primary-dim": "#005981",
+                        "inverse-on-surface": "#9a9e9d",
+                        "surface-dim": "#d3dcdb",
+                        "on-primary-fixed-variant": "#00486a",
+                        "primary-fixed": "#78c6fd",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#abb4b3",
+                        "primary": "#006592",
+                        "on-secondary": "#e2fff8",
+                        "tertiary": "#596066",
+                        "tertiary-container": "#f0f7ff",
+                        "surface-container-high": "#e2eae9",
+                        "primary-fixed-dim": "#69b8ee",
+                        "surface-variant": "#dbe4e3",
+                        "inverse-primary": "#78c6fd",
+                        "tertiary-dim": "#4d545a",
+                        "tertiary-fixed-dim": "#e2e9f0",
+                        "on-tertiary-container": "#575e64",
+                        "surface-tint": "#006592",
+                        "secondary": "#33685f",
+                        "on-secondary-fixed": "#0b4740",
+                        "on-error": "#fff7f6",
+                        "on-primary-container": "#003f5d",
+                        "on-tertiary": "#f5f9ff",
+                        "outline": "#737c7c",
+                        "secondary-fixed": "#b6eee2",
+                        "secondary-fixed-dim": "#a8dfd4",
+                        "error": "#a83836",
+                        "surface-container": "#e9efee",
+                        "surface": "#f7faf9",
+                        "error-dim": "#67040d",
+                        "surface-container-highest": "#dbe4e3",
+                        "tertiary-fixed": "#f0f7ff",
+                        "primary-container": "#78c6fd",
+                        "on-primary": "#f5f9ff",
+                        "secondary-dim": "#255c53",
+                        "background": "#f7faf9",
+                        "on-background": "#2c3434",
+                        "error-container": "#fa746f",
+                        "on-secondary-container": "#245a52",
+                        "on-error-container": "#6e0a12",
+                        "surface-bright": "#f7faf9"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            user-select: none;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7faf9;
+            color: #2c3434;
+        }
+
+        .dark body {
+            background-color: #0b0f0f;
+            color: #e2eae9;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(171, 180, 179, 0.2);
+            border-radius: 10px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(171, 180, 179, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface overflow-x-hidden transition-colors duration-300">
+    <!-- SideNavBar -->
+    <aside
+        class="h-screen w-64 fixed left-0 top-0 z-50 bg-slate-50 dark:bg-slate-950 flex flex-col p-6 space-y-8 font-['Manrope'] text-sm font-medium tracking-wide transition-colors duration-300">
+        <div class="flex items-center gap-3 mb-4">
+            <div
+                class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-primary">spa</span>
+            </div>
+            <div>
+                <div class="text-lg font-extrabold text-cyan-800 dark:text-cyan-200">Serene Flow</div>
+                <div class="text-[10px] text-on-surface-variant tracking-widest uppercase">Kişisel Planlayıcı</div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-2">
+            <!-- Active Tab: Dashboard -->
+            <a class="nav-link flex items-center gap-3 bg-emerald-100/50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 rounded-full px-4 py-2 transition-all cursor-pointer"
+                data-target="dashboard">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span>Kontrol Paneli</span>
+            </a>
+            <a class="nav-link flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-all cursor-pointer"
+                data-target="tasks">
+                <span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+                <span>Görevler</span>
+            </a>
+            <a class="nav-link flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-all cursor-pointer"
+                data-target="calendar">
+                <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                <span>Takvim</span>
+            </a>
+            <a class="nav-link flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-all cursor-pointer"
+                data-target="settings">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span>Ayarlar</span>
+            </a>
+        </nav>
+
+        </nav>
+        <div class="pt-6">
+            <button id="addTaskBtn"
+                class="w-full py-3 px-4 bg-gradient-to-r from-primary to-primary-dim text-white rounded-full font-bold shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                Görev Ekle
+            </button>
+        </div>
+        <div class="mt-auto border-t border-outline-variant/10 pt-6 space-y-1">
+            <a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-all"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                <span>Yardım</span>
+            </a>
+            <a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-all"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                <span>Çıkış Yap</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="ml-64 min-h-screen pb-12">
+        <!-- TopAppBar -->
+        <header
+            class="fixed top-0 right-0 left-64 z-40 h-16 px-8 flex justify-between items-center bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl transition-colors duration-200 border-b border-outline-variant/5">
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-surface-container-low dark:bg-slate-800 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary-container transition-all dark:text-slate-200"
+                        placeholder="Görevlerde ara..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors duration-200">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </button>
+                <button id="darkModeBtn"
+                    class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors duration-200">
+                    <span id="darkModeIcon" class="material-symbols-outlined">dark_mode</span>
+                </button>
+                <div
+                    class="w-8 h-8 rounded-full overflow-hidden bg-surface-container shadow-sm border border-outline-variant/20">
+                    <img alt="User profile" class="w-full h-full object-cover" src="assets/img/profile.jpg" />
+                </div>
+            </div>
+        </header>
+        <!-- Page Content -->
+        <div id="pages-container" class="mt-16 p-8 relative">
+            
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page-section space-y-8 block animate-fade-in-up">
+            <!-- Hero Header Section (Asymmetric) -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
+                <div class="lg:col-span-2 space-y-2">
+                    <h2 id="currentDateDisplay"
+                        class="text-sm font-label uppercase tracking-[0.2em] text-on-surface-variant">--</h2>
+                    <h1 id="greetingDisplay"
+                        class="text-5xl font-extrabold font-headline tracking-tight text-on-surface">Günaydın,
+                        Geliştirici.</h1>
+                    <p class="text-lg text-on-surface-variant/80 font-body max-w-lg mb-4">Bugün tamamlaman gereken <span
+                            id="taskCountDisplay" class="text-primary font-bold">-- görev</span> seni bekliyor. Derin
+                        bir nefes al ve akışa bırak.</p>
+                </div>
+                <!-- Focus Pulse Component -->
+                <div
+                    class="bg-secondary-fixed p-6 rounded-xl flex flex-col justify-between relative overflow-hidden group shadow-md hover:shadow-lg transition-all duration-300">
+                    <div class="relative z-10">
+                        <span
+                            class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-fixed-variant block mb-2">Öncelikli
+                            Odak</span>
+                        <h3 class="text-2xl font-headline font-bold text-on-secondary-fixed leading-tight">Günün
+                            Stratejisini İncele</h3>
+                        <div class="flex items-center gap-2 mt-4 text-on-secondary-fixed-variant">
+                            <span class="material-symbols-outlined text-sm">schedule</span>
+                            <span class="text-sm font-medium">1 Saat Kaldı</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 relative z-10">
+                        <button
+                            class="px-4 py-2 bg-on-secondary-fixed text-white rounded-full text-xs font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">Şimdi
+                            Odaklan</button>
+                    </div>
+                    <!-- Decorative element -->
+                    <div
+                        class="absolute -right-4 -bottom-4 w-24 h-24 bg-on-secondary-fixed/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700">
+                    </div>
+                </div>
+            </section>
+            <!-- Main Bento Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+                <!-- Task Progress Tracker (Weekly Summary) -->
+                <div
+                    class="lg:col-span-8 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 p-8 rounded-xl space-y-6 shadow-sm">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h3 class="text-xl font-headline font-bold text-on-surface">Akış İlerlemesi</h3>
+                            <p class="text-sm text-on-surface-variant">Son 7 güne ait görev tamamlama raporu</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="flex items-center gap-1">
+                                <span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                                <span class="text-[10px] font-bold text-on-surface-variant">Planlanan</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-3 h-3 rounded-full bg-primary"></span>
+                                <span class="text-[10px] font-bold text-on-surface-variant">Tamamlanan</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Simplified Visual Chart -->
+                    <div class="flex items-end justify-between h-48 px-2 max-w-full overflow-hidden">
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-32 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary rounded-t-lg h-24 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Pzt</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-40 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary rounded-t-lg h-36 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Sal</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-28 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary-container rounded-t-lg h-20 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Çar</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-36 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary rounded-t-lg h-28 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Per</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-44 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary-container rounded-t-lg h-12 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Cum</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-20 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary rounded-t-lg h-10 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Cmt</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group">
+                            <div
+                                class="w-8 bg-surface-container rounded-t-lg h-24 relative group-hover:bg-surface-container-high transition-colors">
+                                <div
+                                    class="absolute bottom-0 w-8 bg-primary rounded-t-lg h-8 transition-all duration-500">
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-on-surface-variant">Paz</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Circular Stat -->
+                <div
+                    class="lg:col-span-4 bg-surface-container-low dark:bg-slate-800 p-8 rounded-xl flex flex-col items-center justify-center text-center space-y-4 shadow-sm">
+                    <div class="relative w-32 h-32 flex items-center justify-center group">
+                        <svg class="w-full h-full -rotate-90 drop-shadow-sm">
+                            <circle class="text-surface-container-highest dark:text-slate-700" cx="64" cy="64"
+                                fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+                            <circle class="text-primary transition-all duration-1000 ease-out" cx="64" cy="64"
+                                fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364"
+                                stroke-dashoffset="100" stroke-width="8"></circle>
+                        </svg>
+                        <div
+                            class="absolute inset-0 flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+                            <span class="text-3xl font-headline font-extrabold text-on-surface">72%</span>
+                            <span class="text-[10px] font-bold uppercase text-on-surface-variant">Dün</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-on-surface">Günlük Verimlilik</h4>
+                        <p class="text-xs text-on-surface-variant px-4 mt-1">Dünden daha hızlı ve odaklı ilerliyorsun.
+                            Tempoyu koru!</p>
+                    </div>
+                </div>
+                <!-- Task List Section -->
+                <div class="lg:col-span-12 space-y-4">
+                    <div
+                        class="flex justify-between items-center bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/5 p-4 rounded-xl shadow-sm">
+                        <div class="flex gap-2 items-center">
+                            <span class="material-symbols-outlined text-primary">task_alt</span>
+                            <h3 class="text-xl font-headline font-bold text-on-surface">Acil Görevler</h3>
+                        </div>
+                        <a class="text-sm font-bold text-primary hover:underline" href="#">Tümünü Gör</a>
+                    </div>
+                    <div id="taskListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- JS TARAFINDAN DOLDURULACAK -->
+                    </div>
+                </div>
+                <!-- Calendar Glimpse -->
+                <div class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+                    <div
+                        class="lg:col-span-2 bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/5 p-8 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-headline font-bold text-on-surface">Yaklaşan Etkinlikler</h3>
+                            <button
+                                class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container-high">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div
+                                class="flex items-center gap-6 group cursor-pointer p-3 rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/10">
+                                <div class="w-12 text-center">
+                                    <div class="text-[10px] font-bold uppercase text-on-surface-variant">Ekim</div>
+                                    <div
+                                        class="text-2xl font-headline font-extrabold text-on-surface group-hover:text-primary transition-colors">
+                                        25</div>
+                                </div>
+                                <div class="h-10 w-[3px] bg-primary-container rounded-full"></div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-on-surface">Tasarım Ekibi ile Haftalık Toplantı</h5>
+                                    <p class="text-xs text-on-surface-variant mt-1">09:30 - 10:30 • Zoom Toplantısı</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-6 group cursor-pointer p-3 rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-outline-variant/10">
+                                <div class="w-12 text-center">
+                                    <div class="text-[10px] font-bold uppercase text-on-surface-variant">Ekim</div>
+                                    <div
+                                        class="text-2xl font-headline font-extrabold text-on-surface group-hover:text-secondary transition-colors">
+                                        25</div>
+                                </div>
+                                <div class="h-10 w-[3px] bg-secondary-container rounded-full"></div>
+                                <div class="flex-1">
+                                    <h5 class="font-bold text-on-surface">Ürün Vizyonu Atölyesi</h5>
+                                    <p class="text-xs text-on-surface-variant mt-1">14:00 - 16:00 • Ana Salon</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden min-h-[240px] group shadow-sm">
+                        <img alt="Sakin Çalışma Alanı"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                            src="assets/img/workspace.jpg" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+                            <h4 class="text-white font-headline font-bold text-xl drop-shadow-lg">Haftalık İnceleme</h4>
+                            <p class="text-white/90 text-xs mt-2 font-medium">Önümüzdeki hafta için hedeflerini belirle
+                                ve akışta kal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div><!-- /page-dashboard -->
+
+            <!-- Tasks Page (Görevler) -->
+            <div id="page-tasks" class="page-section space-y-8 hidden animate-fade-in-up">
+                <h2 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface">Tüm Görevler</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="allTaskListContainer">
+                    <!-- Tasks will be visually cloned here -->
+                </div>
+            </div>
+
+            <!-- Calendar Page (Takvim) -->
+            <div id="page-calendar" class="page-section space-y-8 hidden animate-fade-in-up">
+               <h2 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface">Takvim</h2>
+               <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 p-8 rounded-xl shadow-sm">
+                   <div class="flex justify-between items-center mb-6">
+                       <h3 class="text-xl font-headline font-bold text-on-surface">Ay Görünümü</h3>
+                       <div class="flex gap-2">
+                           <button class="p-2 hover:bg-surface-container-high dark:hover:bg-slate-800 rounded-full transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+                           <button class="p-2 hover:bg-surface-container-high dark:hover:bg-slate-800 rounded-full transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+                       </div>
+                   </div>
+                   <div class="grid grid-cols-7 gap-4 text-center">
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Pzt</div>
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Sal</div>
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Çar</div>
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Per</div>
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Cum</div>
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Cmt</div>
+                       <div class="text-xs font-bold text-on-surface-variant uppercase">Paz</div>
+                       
+                       <div class="p-4 rounded-lg bg-surface-container-low dark:bg-slate-800 text-on-surface-variant/50">28</div>
+                       <div class="p-4 rounded-lg bg-surface-container-low dark:bg-slate-800 text-on-surface-variant/50">29</div>
+                       <div class="p-4 rounded-lg bg-surface-container-low dark:bg-slate-800 text-on-surface-variant/50">30</div>
+                       <div class="p-4 rounded-lg bg-surface-container-low dark:bg-slate-800 text-on-surface-variant/50">31</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">1</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors relative">
+                           2 <span class="absolute bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-primary rounded-full"></span>
+                       </div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">3</div>
+                       
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">4</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">5</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">6</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">7</div>
+                       <div class="p-4 rounded-lg bg-primary text-on-primary shadow-md cursor-pointer hover:bg-primary-dim transition-colors">8</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">9</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">10</div>
+                       
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">11</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors relative">
+                           12 <span class="absolute bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                       </div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">13</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">14</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">15</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">16</div>
+                       <div class="p-4 rounded-lg bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 cursor-pointer hover:border-primary text-on-surface transition-colors">17</div>
+                   </div>
+               </div>
+            </div>
+
+            <!-- Settings Page (Ayarlar) -->
+            <div id="page-settings" class="page-section space-y-8 hidden animate-fade-in-up">
+                <h2 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface">Ayarlar</h2>
+                <div class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/10 p-8 rounded-xl shadow-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-outline-variant/10 pb-6">
+                        <div>
+                            <h4 class="font-bold text-on-surface">Koyu Tema</h4>
+                            <p class="text-sm text-on-surface-variant">Uygulama genelinde koyu temanın aktif olup olmayacağını ayarlayın.</p>
+                        </div>
+                        <button class="settings-dark-mode-btn p-3 bg-surface-container-high dark:bg-slate-800 rounded-full hover:bg-surface-variant transition-colors group">
+                            <span class="material-symbols-outlined text-on-surface group-hover:rotate-180 transition-transform">dark_mode</span>
+                        </button>
+                    </div>
+                     <div class="flex items-center justify-between pb-2">
+                        <div>
+                            <h4 class="font-bold text-on-surface">Bildirimler</h4>
+                            <p class="text-sm text-on-surface-variant">Görevler ve günlük hedefler için hatırlatıcılar alın.</p>
+                        </div>
+                        <button class="p-3 bg-primary text-on-primary rounded-full hover:bg-primary-dim transition-colors group shadow-md hover:shadow-lg">
+                            <span class="material-symbols-outlined group-hover:scale-110 transition-transform">notifications</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FAB for mobile / Contextual -->
+    <button id="addTaskBtnMobile"
+        class="fixed bottom-8 right-8 md:hidden w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50 hover:bg-primary-dim">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+    </button>
+
+    <!-- Add Task Modal -->
+    <div id="taskModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div id="modalBackdrop"
+            class="absolute inset-0 bg-slate-900/40 dark:bg-slate-900/80 backdrop-blur-sm transition-opacity opacity-0 duration-300">
+        </div>
+        <!-- Modal Content -->
+        <div id="modalContent"
+            class="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/20 dark:border-slate-700 p-6 rounded-2xl w-full max-w-md shadow-2xl relative z-10 transform scale-95 opacity-0 transition-all duration-300">
+            <h3 class="text-xl font-headline font-bold text-on-surface mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">add_task</span>
+                Yeni Görev Ekle
+            </h3>
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-on-surface-variant mb-2 ml-1">Görev Adı</label>
+                    <input id="newTaskTitle" type="text"
+                        class="w-full bg-surface-container-low dark:bg-slate-800 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary transition-all dark:text-slate-100 shadow-inner"
+                        placeholder="Ne yapmak istiyorsun?">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-on-surface-variant mb-2 ml-1">Kategori</label>
+                    <select id="newTaskCategory"
+                        class="w-full bg-surface-container-low dark:bg-slate-800 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary transition-all appearance-none cursor-pointer dark:text-slate-100 shadow-inner">
+                        <option value="development">Yazılım</option>
+                        <option value="marketing">Pazarlama</option>
+                        <option value="personal">Kişisel</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-3 mt-8 pt-4 border-t border-outline-variant/10">
+                    <button id="cancelTaskBtn"
+                        class="px-5 py-2.5 rounded-full text-sm font-bold text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors">İptal</button>
+                    <button id="saveTaskBtn"
+                        class="px-6 py-2.5 rounded-full text-sm font-bold bg-primary text-white hover:bg-primary-dim shadow-md hover:shadow-lg transition-all active:scale-95">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link App JS -->
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
